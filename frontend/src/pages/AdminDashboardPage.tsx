@@ -4,13 +4,15 @@ import { ArrowLeft, Users, Package, Search, BarChart2, MapPin, LogOut } from 'lu
 import { adminService } from '../services/locationService'
 import { useAuth } from '../context/AuthContext'
 import type { AdminStats, AdminUserResponse } from '../types'
+import LogoutConfirmationModal from '../components/LogoutConfirmationModal'
 
 export default function AdminDashboardPage() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [stats, setStats] = useState<AdminStats | null>(null)
   const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState<'Overview' | 'Users'>('Overview')
+  const [activeTab, setActiveTab] = useState<'Overview' | 'Users' | 'Matches' | 'Locations'>('Overview')
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false)
   
   // User Management State
   const [userQuery, setUserQuery] = useState('')
@@ -33,7 +35,7 @@ export default function AdminDashboardPage() {
     }
   }, [userQuery, activeTab])
 
-  const handleLogout = () => { logout(); navigate('/login') }
+  const handleLogoutConfirm = () => { logout(); navigate('/login') }
 
   const StatCard = ({ label, value, color = 'var(--color-accent)' }: { label: string; value: number; color?: string }) => (
     <div style={{ background: 'white', border: '1px solid var(--color-border)', borderRadius: 16, padding: '20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -63,8 +65,8 @@ export default function AdminDashboardPage() {
             { icon: <BarChart2 size={18} />, label: 'Overview', action: () => setActiveTab('Overview'), active: activeTab === 'Overview' },
             { icon: <Package size={18} />, label: 'Items', action: () => navigate('/search') },
             { icon: <Users size={18} />, label: 'Users', action: () => setActiveTab('Users'), active: activeTab === 'Users' },
-            { icon: <Search size={18} />, label: 'Matches' },
-            { icon: <MapPin size={18} />, label: 'Locations' },
+            { icon: <Search size={18} />, label: 'Matches', action: () => setActiveTab('Matches'), active: activeTab === 'Matches' },
+            { icon: <MapPin size={18} />, label: 'Locations', action: () => setActiveTab('Locations'), active: activeTab === 'Locations' },
           ].map(item => (
             <button
               key={item.label}
@@ -94,10 +96,7 @@ export default function AdminDashboardPage() {
         </nav>
 
         <div style={{ padding: '16px 12px', borderTop: '1px solid var(--color-border)' }}>
-          <button onClick={() => navigate('/')} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, border: 'none', background: 'transparent', color: 'var(--color-text-secondary)', fontSize: 14, cursor: 'pointer', fontFamily: 'inherit', marginBottom: 4 }}>
-            <ArrowLeft size={18} /> Back to App
-          </button>
-          <button onClick={handleLogout} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, border: 'none', background: 'transparent', color: 'var(--color-error)', fontSize: 14, cursor: 'pointer', fontFamily: 'inherit' }}>
+          <button onClick={() => setIsLogoutModalOpen(true)} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, border: 'none', background: 'transparent', color: 'var(--color-error)', fontSize: 14, cursor: 'pointer', fontFamily: 'inherit' }}>
             <LogOut size={18} /> Sign out
           </button>
         </div>
@@ -221,9 +220,34 @@ export default function AdminDashboardPage() {
               </div>
             </>
           )}
+          {activeTab === 'Matches' && (
+            <>
+              <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8, letterSpacing: -0.5 }}>Matches Management</h1>
+              <p style={{ color: 'var(--color-text-secondary)', marginBottom: 24 }}>View and manage item matches</p>
+              <div style={{ background: 'white', border: '1px solid var(--color-border)', borderRadius: 20, padding: 40, textAlign: 'center', color: 'var(--color-text-tertiary)' }}>
+                Matches module coming soon.
+              </div>
+            </>
+          )}
+
+          {activeTab === 'Locations' && (
+            <>
+              <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8, letterSpacing: -0.5 }}>Locations Management</h1>
+              <p style={{ color: 'var(--color-text-secondary)', marginBottom: 24 }}>Manage campus locations</p>
+              <div style={{ background: 'white', border: '1px solid var(--color-border)', borderRadius: 20, padding: 40, textAlign: 'center', color: 'var(--color-text-tertiary)' }}>
+                Locations module coming soon.
+              </div>
+            </>
+          )}
           
         </div>
       </div>
+      
+      <LogoutConfirmationModal 
+        isOpen={isLogoutModalOpen} 
+        onConfirm={handleLogoutConfirm} 
+        onCancel={() => setIsLogoutModalOpen(false)} 
+      />
     </div>
   )
 }

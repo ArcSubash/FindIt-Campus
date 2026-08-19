@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { itemService } from '../services/itemService'
 import { chatService } from '../services/chatService'
 import type { Item, ParticipantInfo } from '../types'
+import LogoutConfirmationModal from '../components/LogoutConfirmationModal'
 
 export default function ProfilePage() {
   const { user, logout } = useAuth()
@@ -14,6 +15,7 @@ export default function ProfilePage() {
   const [resolveItem, setResolveItem] = useState<Item | null>(null)
   const [participants, setParticipants] = useState<ParticipantInfo[]>([])
   const [resolving, setResolving] = useState(false)
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false)
 
   useEffect(() => {
     itemService.getMyItems(0, 50).then(p => setMyItems(p.content)).finally(() => setLoading(false))
@@ -84,9 +86,7 @@ export default function ProfilePage() {
           </div>
         </div>
         
-        <button onClick={() => {
-          if (window.confirm('Are you sure you want to log out?')) handleLogout()
-        }} className="btn btn-ghost" style={{ padding: 8, height: 'auto', color: 'var(--color-error)' }} aria-label="Log out">
+        <button onClick={() => setIsLogoutModalOpen(true)} className="btn btn-ghost" style={{ padding: 8, height: 'auto', color: 'var(--color-error)' }} aria-label="Log out">
           <LogOut size={20} />
         </button>
       </div>
@@ -211,6 +211,12 @@ export default function ProfilePage() {
           </div>
         </div>
       )}
+
+      <LogoutConfirmationModal 
+        isOpen={isLogoutModalOpen} 
+        onConfirm={handleLogout} 
+        onCancel={() => setIsLogoutModalOpen(false)} 
+      />
     </div>
   )
 }

@@ -23,7 +23,7 @@ public class AdminService {
         stats.setActiveLostItems(itemRepository.countByTypeAndStatus(Item.ItemType.LOST, Item.ItemStatus.ACTIVE));
         stats.setActiveFoundItems(itemRepository.countByTypeAndStatus(Item.ItemType.FOUND, Item.ItemStatus.ACTIVE));
         stats.setTotalMatches(matchRepository.count());
-        stats.setReturnedItems(itemRepository.countByStatus(Item.ItemStatus.RETURNED));
+        stats.setReturnedItems(itemRepository.countByTypeAndStatus(Item.ItemType.FOUND, Item.ItemStatus.RETURNED));
         stats.setPendingVerification(itemRepository.countByStatus(Item.ItemStatus.IN_VERIFICATION));
         stats.setFlaggedItems(itemRepository.countByStatus(Item.ItemStatus.FLAGGED));
         stats.setSuccessfulMatches(matchRepository.countByStatus(Match.MatchStatus.RETURNED));

@@ -51,6 +51,26 @@ public class DataSeeder implements CommandLineRunner {
                 itemRepository.deleteAll(systemItems);
                 log.info("Cleaned up {} system generated test items", systemItems.size());
             }
+
+            // Ensure Subash's actual returned items count towards his helped return
+            userRepository.findByEmail("subash@finditcampus.edu").ifPresent(subash -> {
+                List<com.finditcampus.model.Item> items = itemRepository.findAll().stream()
+                        .filter(i -> i.getType() == com.finditcampus.model.Item.ItemType.FOUND)
+                        .filter(i -> subash.getId().equals(i.getReporterId()))
+                        .filter(i -> !i.getTitle().contains("System Generated"))
+                        .toList();
+                
+                int count = 0;
+                for (com.finditcampus.model.Item item : items) {
+                    item.setStatus(com.finditcampus.model.Item.ItemStatus.RETURNED);
+                    item.setResolvedWithUserId(subash.getId());
+                    itemRepository.save(item);
+                    count++;
+                    log.info("Fixed actual returned item for Subash: {}", item.getTitle());
+                    if (count >= 3) break;
+                }
+            });
+
             
             return;
         }

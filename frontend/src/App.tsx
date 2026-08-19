@@ -38,6 +38,16 @@ function AdminRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
+function HomeOrAdminRoute() {
+  const { user, isLoading } = useAuth()
+  if (isLoading) return <div className="flex items-center justify-center min-h-screen"><div className="skeleton w-12 h-12 rounded-full" /></div>
+  
+  if (user && user.role === 'ADMIN') {
+    return <Navigate to="/admin" replace />
+  }
+  return <HomePage />
+}
+
 function AppRoutes() {
   return (
     <Routes>
@@ -48,7 +58,7 @@ function AppRoutes() {
       {/* Protected routes */}
       {/* Main navigation routes */}
       <Route element={<ProtectedRoute><MobileLayout /></ProtectedRoute>}>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<HomeOrAdminRoute />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/messages" element={<MessagesPage />} />
         <Route path="/profile" element={<ProfilePage />} />
