@@ -1,0 +1,4 @@
+com\finditcampus\model\Image$ImageBuilder.class
+com\finditcampus\model\Image.class
+com\finditcampus\repository\ImageRepository.class
+com\finditcampus\controller\ImageController.class
