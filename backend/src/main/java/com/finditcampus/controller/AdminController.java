@@ -2,10 +2,12 @@ package com.finditcampus.controller;
 
 import com.finditcampus.dto.AdminDto;
 import com.finditcampus.dto.ItemDto;
+import com.finditcampus.dto.MatchDto;
 import com.finditcampus.model.Location;
 import com.finditcampus.repository.LocationRepository;
 import com.finditcampus.service.AdminService;
 import com.finditcampus.service.ItemService;
+import com.finditcampus.service.MatchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +25,7 @@ public class AdminController {
 
     private final AdminService adminService;
     private final ItemService itemService;
+    private final MatchService matchService;
     private final LocationRepository locationRepository;
 
     @GetMapping("/stats")
@@ -43,6 +46,13 @@ public class AdminController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         return ResponseEntity.ok(itemService.search(null, null, null, null, null, page, size));
+    }
+
+    @GetMapping("/matches")
+    public ResponseEntity<Page<MatchDto.MatchResponse>> getAllMatches(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(matchService.getAllMatches(page, size));
     }
 
     @GetMapping("/locations")

@@ -32,7 +32,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight: '100dvh', background: 'var(--color-surface)', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '32px 24px', maxWidth: 428, margin: '0 auto' }}>
+    <div style={{ minHeight: '100dvh', background: 'var(--color-surface)', display: 'flex', justifyContent: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '32px 24px', width: '100%', maxWidth: 428 }}>
       {/* Logo */}
       <div style={{ marginBottom: 40 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
@@ -45,12 +46,6 @@ export default function LoginPage() {
         <p style={{ color: 'var(--color-text-secondary)', fontSize: 15 }}>Sign in to your account</p>
       </div>
 
-      {/* Demo hint */}
-      <div style={{ background: 'var(--color-accent-light)', border: '1px solid #C7D2FE', borderRadius: 12, padding: '12px 14px', marginBottom: 24 }}>
-        <p style={{ fontSize: 13, color: 'var(--color-accent-dark)', margin: 0 }}>
-          <strong>Demo:</strong> subash@finditcampus.edu / password123
-        </p>
-      </div>
 
       <form onSubmit={handleSubmit} noValidate>
         {error && (
@@ -110,6 +105,7 @@ export default function LoginPage() {
           Register
         </Link>
       </p>
+      </div>
     </div>
   )
 }

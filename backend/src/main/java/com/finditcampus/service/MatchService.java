@@ -41,6 +41,11 @@ public class MatchService {
                 .collect(Collectors.toList());
     }
 
+    public org.springframework.data.domain.Page<MatchDto.MatchResponse> getAllMatches(int page, int size) {
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size, org.springframework.data.domain.Sort.by("createdAt").descending());
+        return matchRepository.findAll(pageable).map(this::toResponse);
+    }
+
     public MatchDto.MatchResponse getById(String id) {
         Match match = matchRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Match", id));
